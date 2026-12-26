@@ -25,7 +25,7 @@
 GitHub 上仅保存部署所需的轻量文件：
 
 - `enhance/bundle.part{0..6}.txt`：增强补丁的 xz+base64 分片（含 `src/App.tsx`、`src/components/WishStars.tsx`、`src/components/BlessingBurst.tsx`、`src/components/WishEditor.tsx`、`src/utils/musicBox.ts`、`src/utils/poster.ts`、`vite.config.ts` 等改动）
-- `.github/workflows/deploy.yml`：拉取上游源码 → 拼合校验并 `git apply` 补丁 → `npm ci && npm run build` → 发布 `gh-pages` 与 GitHub Pages
+- `.github/workflows/deploy.yml`：拉取上游源码 → 拼合校验并 `git apply` 补丁 → `npm ci && npm run build` → 把构建产物推送到 `gh-pages` 分支（仓库 Pages 的 Source 为 `gh-pages` 分支，推送后自动发布）
 
 ## 本地开发
 
