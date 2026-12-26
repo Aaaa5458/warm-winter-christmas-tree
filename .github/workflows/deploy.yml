@@ -39,6 +39,14 @@ jobs:
         with:
           node-version: 20
 
+      - name: Ensure ffmpeg with WebP encoder
+        run: |
+          set -euo pipefail
+          if ! ffmpeg -hide_banner -encoders 2>/dev/null | grep -q 'libwebp'; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+
       - name: Install dependencies
         working-directory: /tmp/upstream
         run: npm ci
@@ -53,6 +61,7 @@ jobs:
           rm -rf "$GITHUB_WORKSPACE/site"
           cp -r /tmp/upstream/dist "$GITHUB_WORKSPACE/site"
           touch "$GITHUB_WORKSPACE/site/.nojekyll"
+          test "$(find "$GITHUB_WORKSPACE/site/warm-winter/images-web" -maxdepth 1 -type f -name '*.webp' | wc -l)" -eq 9
 
       - name: Publish built site to gh-pages branch
         run: |
