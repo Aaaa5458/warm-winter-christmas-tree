@@ -25,14 +25,14 @@ jobs:
         run: |
           set -euo pipefail
           cat enhance/bundle.part*.txt | tr -d '\r\n' > "$GITHUB_WORKSPACE/bundle.b64"
-          echo "a2c5a19859f8022fcb73b1815b7a95edbc880ac94466aa535bfd9370c0e4c047  bundle.b64" | sha256sum -c -
+          echo "f27af97116fd3878442335c4b53996975a1547442e45a89a9ea4c3f70c6cf6f5  bundle.b64" | sha256sum -c -
 
       - name: Fetch upstream source and apply enhancement patch
         run: |
           set -euo pipefail
           git clone --depth 1 https://github.com/Feng-PH/warm-winter-christmas-tree.git /tmp/upstream
           base64 -d "$GITHUB_WORKSPACE/bundle.b64" | xz -d > /tmp/enh.patch
-          echo "dcde85797440e565b11e9c21a628a0682314df6de4b95a3dffa15111cc44e17f  /tmp/enh.patch" | sha256sum -c -
+          echo "64d3b346bd37d03a47602ce2df585531751717b567463c609e6fad88964f6cca  /tmp/enh.patch" | sha256sum -c -
           cd /tmp/upstream
           git apply -p1 --verbose /tmp/enh.patch
 
