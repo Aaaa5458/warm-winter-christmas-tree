@@ -5,7 +5,7 @@
 - 在线体验（GitHub Pages）：https://aaaa5458.github.io/warm-winter-christmas-tree/
 - 原项目：https://github.com/Feng-PH/warm-winter-christmas-tree
 
-## 新增功能（纯前端，全部代码实时绘制/合成，无外部素材，无任何 AI 水印）
+## 新增功能（纯前端，全部代码实时绘制/合成，无外部素材）
 
 **第五轮迭代（首屏加载提速 / 全屏中文加载门与开场互锁）**
 
